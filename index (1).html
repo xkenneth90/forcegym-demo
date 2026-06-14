@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForceGym — Entrená en serio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0b0c0e;
+  --bg2:#13141a;
+  --bg3:#1c1e26;
+  --lime:#c8f135;
+  --lime-dim:#9fbf1a;
+  --white:#f0f0f0;
+  --muted:#7a7d8a;
+  --border:rgba(255,255,255,0.07);
+  --display:'Barlow Condensed',sans-serif;
+  --body:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem;}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(11,12,14,0.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.5rem;max-width:1100px;margin:0 auto;}
+.brand{font-family:var(--display);font-size:1.6rem;font-weight:900;letter-spacing:.04em;}
+.brand span{color:var(--lime);}
+nav ul{display:flex;gap:1.8rem;list-style:none;font-size:.9rem;font-weight:500;}
+nav ul a{color:var(--muted);transition:color .2s;}
+nav ul a:hover{color:var(--white);}
+.nav-cta{background:var(--lime);color:#0b0c0e;padding:.6rem 1.4rem;border-radius:6px;font-weight:600;font-size:.9rem;transition:background .2s,transform .2s;}
+.nav-cta:hover{background:#d4f84a;transform:translateY(-1px);}
+@media(max-width:720px){nav ul{display:none;}}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:4rem 0;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 50%, rgba(200,241,53,0.07) 0%, transparent 70%);}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;}.hero-img{display:none;}}
+.tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(200,241,53,0.1);color:var(--lime);border:1px solid rgba(200,241,53,0.25);padding:.35rem .9rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.4rem;}
+h1{font-family:var(--display);font-size:clamp(3.5rem,8vw,6rem);font-weight:900;line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin-bottom:1.4rem;}
+h1 .lime{color:var(--lime);}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:28rem;margin-bottom:2rem;line-height:1.7;}
+.ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.7rem;border-radius:6px;font-weight:600;font-size:.95rem;transition:all .2s;border:1px solid transparent;cursor:pointer;}
+.btn-lime{background:var(--lime);color:#0b0c0e;}
+.btn-lime:hover{background:#d4f84a;transform:translateY(-2px);}
+.btn-ghost{border-color:var(--border);color:var(--white);}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime);}
+.stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);}
+.stat-num{font-family:var(--display);font-size:2.4rem;font-weight:900;color:var(--lime);line-height:1;}
+.stat-lbl{font-size:.8rem;color:var(--muted);margin-top:.2rem;}
+
+/* HERO visual */
+.hero-img{position:relative;}
+.gym-visual{width:100%;border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--border);aspect-ratio:4/5;display:flex;align-items:flex-end;}
+.gym-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.4rem;margin:1.2rem;width:calc(100% - 2.4rem);}
+.gym-card-label{font-size:.75rem;color:var(--muted);margin-bottom:.6rem;}
+.gym-card-title{font-family:var(--display);font-size:1.3rem;font-weight:700;margin-bottom:.8rem;}
+.progress-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:.4rem;}
+.progress-fill{height:4px;border-radius:2px;background:var(--lime);}
+.gym-svg{position:absolute;inset:0;width:100%;height:100%;}
+
+/* SECTION HEADERS */
+.section{padding:5rem 0;}
+.section-label{font-family:var(--display);font-size:.85rem;font-weight:700;color:var(--lime);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem;}
+h2{font-family:var(--display);font-size:clamp(2.4rem,5vw,3.4rem);font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin-bottom:1rem;}
+.section-sub{color:var(--muted);font-size:1.05rem;max-width:36rem;}
+
+/* PLANES */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.8rem;}
+@media(max-width:860px){.plans{grid-template-columns:1fr;}}
+.plan{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;transition:border-color .2s,transform .2s;}
+.plan:hover{transform:translateY(-4px);}
+.plan.featured{border-color:var(--lime);}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--lime);color:#0b0c0e;font-size:.75rem;font-weight:700;padding:.3rem .9rem;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;}
+.plan-name{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:.8rem;}
+.plan-price{font-family:var(--display);font-size:3rem;font-weight:900;line-height:1;}
+.plan-price span{font-size:1.1rem;color:var(--muted);font-weight:400;}
+.plan-desc{color:var(--muted);font-size:.9rem;margin:1rem 0 1.4rem;}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.8rem;}
+.plan-features li{display:flex;align-items:center;gap:.6rem;font-size:.9rem;}
+.plan-features li::before{content:'';width:16px;height:16px;border-radius:4px;background:rgba(200,241,53,0.15);border:1px solid rgba(200,241,53,0.3);flex-shrink:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3.5 3.5L13 5' stroke='%23c8f135' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;}
+.plan-features li.off{color:var(--muted);}
+.plan-features li.off::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7' stroke='%237a7d8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-color:transparent;border-color:var(--border);}
+.plan-btn{width:100%;padding:.9rem;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--white);transition:all .2s;font-family:var(--body);}
+.plan-btn:hover{background:var(--bg3);border-color:var(--white);}
+.plan.featured .plan-btn{background:var(--lime);color:#0b0c0e;border-color:var(--lime);}
+.plan.featured .plan-btn:hover{background:#d4f84a;}
+
+/* HORARIOS */
+.schedule{margin-top:2.8rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+@media(max-width:860px){.schedule{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.schedule{grid-template-columns:1fr;}}
+.sched-day{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.4rem;}
+.sched-day-name{font-family:var(--display);font-size:.8rem;font-weight:700;color:var(--lime);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;}
+.sched-class{padding:.6rem 0;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:.2rem;}
+.sched-class:last-child{border-bottom:none;}
+.sched-time{font-size:.78rem;color:var(--muted);}
+.sched-name{font-size:.9rem;font-weight:500;}
+
+/* COACHES */
+.coaches{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.8rem;}
+@media(max-width:860px){.coaches{grid-template-columns:1fr;}}
+.coach{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .2s;}
+.coach:hover{transform:translateY(-4px);}
+.coach-avatar{height:160px;display:flex;align-items:center;justify-content:center;}
+.coach-body{padding:1.4rem;}
+.coach-name{font-family:var(--display);font-size:1.3rem;font-weight:700;margin-bottom:.2rem;}
+.coach-role{font-size:.85rem;color:var(--lime);margin-bottom:.7rem;}
+.coach-desc{font-size:.88rem;color:var(--muted);line-height:1.6;}
+
+/* FAQ */
+.faq{margin-top:2.8rem;display:flex;flex-direction:column;gap:.8rem;}
+.faq-item{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.faq-q{padding:1.2rem 1.4rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;user-select:none;}
+.faq-q:hover{color:var(--lime);}
+.faq-icon{font-size:1.4rem;color:var(--muted);transition:transform .3s;flex-shrink:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding:0 1.4rem;color:var(--muted);font-size:.95rem;line-height:1.7;}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:1.2rem;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+
+/* CTA BAND */
+.cta-band{background:var(--lime);border-radius:20px;padding:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.cta-band h2{color:#0b0c0e;margin-bottom:.4rem;}
+.cta-band p{color:rgba(11,12,14,0.65);font-size:1rem;margin:0;}
+.cta-band-btns{display:flex;gap:1rem;flex-shrink:0;flex-wrap:wrap;}
+.btn-dark{background:#0b0c0e;color:var(--white);padding:.85rem 1.7rem;border-radius:6px;font-weight:600;}
+.btn-dark:hover{background:#13141a;}
+.btn-outline-dark{border:1.5px solid rgba(11,12,14,0.3);color:#0b0c0e;padding:.85rem 1.7rem;border-radius:6px;font-weight:600;transition:border-color .2s;}
+.btn-outline-dark:hover{border-color:#0b0c0e;}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:#1c1e26;border:1px solid var(--lime);color:var(--white);padding:1rem 1.8rem;border-radius:10px;z-index:999;font-weight:500;transition:transform .3s;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:90%;max-width:420px;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1;}
+.modal-close:hover{color:var(--white);}
+.modal h3{font-family:var(--display);font-size:1.8rem;font-weight:900;text-transform:uppercase;margin-bottom:.4rem;}
+.modal p{color:var(--muted);font-size:.9rem;margin-bottom:1.6rem;}
+.form-group{margin-bottom:1rem;}
+.form-group label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.4rem;}
+.form-group input, .form-group select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;color:var(--white);font-family:var(--body);font-size:.95rem;transition:border-color .2s;}
+.form-group input:focus, .form-group select:focus{outline:none;border-color:var(--lime);}
+.form-group select option{background:var(--bg3);}
+.modal-btn{width:100%;padding:.95rem;background:var(--lime);color:#0b0c0e;border:none;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s;font-family:var(--body);margin-top:.4rem;}
+.modal-btn:hover{background:#d4f84a;}
+
+/* WA float */
+.wa-float{position:fixed;bottom:2rem;right:2rem;background:#25d366;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:80;box-shadow:0 4px 18px rgba(37,211,102,0.35);transition:transform .2s;}
+.wa-float:hover{transform:scale(1.1);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2.5rem 0;}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--muted);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a:hover{color:var(--white);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav>
+    <div class="brand">FORCE<span>GYM</span></div>
+    <ul>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#horarios">Horarios</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#" class="nav-cta" onclick="openModal();return false;">Empezar ahora</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag">🔥 Más de 1.200 socios activos</div>
+      <h1>Entrená<br>en <span class="lime">serio.</span></h1>
+      <p>Equipamiento de primer nivel, coaches certificados y planes para todos los niveles. Sin excusas.</p>
+      <div class="ctas">
+        <a href="#" class="btn btn-lime" onclick="openModal();return false;">Empezar gratis 7 días</a>
+        <a href="#planes" class="btn btn-ghost">Ver planes</a>
+      </div>
+      <div class="stats">
+        <div><div class="stat-num">1.2K+</div><div class="stat-lbl">Socios activos</div></div>
+        <div><div class="stat-num">8</div><div class="stat-lbl">Coaches certificados</div></div>
+        <div><div class="stat-num">5★</div><div class="stat-lbl">Valoración media</div></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="gym-visual">
+        <svg class="gym-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="500" fill="#13141a"/>
+          <!-- floor lines -->
+          <line x1="0" y1="420" x2="400" y2="420" stroke="#1c1e26" stroke-width="1"/>
+          <!-- barbell -->
+          <rect x="80" y="230" width="240" height="14" rx="7" fill="#1c1e26" stroke="#2a2d38" stroke-width="1"/>
+          <rect x="60" y="210" width="36" height="54" rx="4" fill="#2a2d38"/>
+          <rect x="48" y="216" width="20" height="42" rx="3" fill="#3a3d4a"/>
+          <rect x="304" y="210" width="36" height="54" rx="4" fill="#2a2d38"/>
+          <rect x="332" y="216" width="20" height="42" rx="3" fill="#3a3d4a"/>
+          <!-- person silhouette (deadlift pose) -->
+          <circle cx="200" cy="140" r="26" fill="#22242e"/>
+          <path d="M200 166 L180 230 L170 290 M200 166 L220 230 L230 290" stroke="#2a2d38" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <path d="M180 200 L130 230 M220 200 L270 230" stroke="#2a2d38" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <!-- lime accent glow -->
+          <ellipse cx="200" cy="420" rx="80" ry="8" fill="rgba(200,241,53,0.08)"/>
+          <!-- motivational text -->
+          <text x="200" y="380" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="48" font-weight="900" fill="rgba(200,241,53,0.06)" text-decoration="none">NO PAIN</text>
+          <text x="200" y="415" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="48" font-weight="900" fill="rgba(200,241,53,0.06)">NO GAIN</text>
+        </svg>
+        <div class="gym-card">
+          <div class="gym-card-label">Tu progreso esta semana</div>
+          <div class="gym-card-title">🔥 5 sesiones completadas</div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.3rem;"><span>Fuerza</span><span>82%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:82%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.3rem;"><span>Cardio</span><span>67%</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="section" id="planes">
+  <div class="wrap">
+    <div class="section-label">Membresías</div>
+    <h2>Elegí tu plan</h2>
+    <p class="section-sub">Sin costos ocultos. Podés cambiar de plan cuando quieras.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name">Básico</div>
+        <div class="plan-price">$8.500<span>/mes</span></div>
+        <div class="plan-desc">Ideal para empezar y entrenar a tu ritmo.</div>
+        <ul class="plan-features">
+          <li>Acceso de lunes a viernes</li>
+          <li>Horario de 7 a 22 hs</li>
+          <li>Vestuarios y duchas</li>
+          <li class="off">Clases grupales</li>
+          <li class="off">Coach personal</li>
+        </ul>
+        <button class="plan-btn" onclick="openModal()">Elegir básico</button>
+      </div>
+      <div class="plan featured">
+        <div class="plan-badge">Más popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">$13.500<span>/mes</span></div>
+        <div class="plan-desc">La mejor relación precio-beneficio para resultados reales.</div>
+        <ul class="plan-features">
+          <li>Acceso los 7 días</li>
+          <li>Horario de 6 a 23 hs</li>
+          <li>Vestuarios y duchas</li>
+          <li>Clases grupales ilimitadas</li>
+          <li class="off">Coach personal</li>
+        </ul>
+        <button class="plan-btn" onclick="openModal()">Elegir Pro</button>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Elite</div>
+        <div class="plan-price">$21.000<span>/mes</span></div>
+        <div class="plan-desc">Experiencia completa con atención personalizada.</div>
+        <ul class="plan-features">
+          <li>Acceso los 7 días, 24 hs</li>
+          <li>Clases grupales ilimitadas</li>
+          <li>2 sesiones de coach/semana</li>
+          <li>Plan de nutrición incluido</li>
+          <li>Análisis de composición corporal</li>
+        </ul>
+        <button class="plan-btn" onclick="openModal()">Elegir Elite</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section class="section" id="horarios" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-label">Clases grupales</div>
+    <h2>Horarios semanales</h2>
+    <div class="schedule">
+      <div class="sched-day">
+        <div class="sched-day-name">Lunes</div>
+        <div class="sched-class"><div class="sched-time">07:00</div><div class="sched-name">Funcional</div></div>
+        <div class="sched-class"><div class="sched-time">10:00</div><div class="sched-name">Spinning</div></div>
+        <div class="sched-class"><div class="sched-time">18:30</div><div class="sched-name">CrossFit</div></div>
+        <div class="sched-class"><div class="sched-time">20:00</div><div class="sched-name">Boxeo</div></div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-day-name">Martes</div>
+        <div class="sched-class"><div class="sched-time">08:00</div><div class="sched-name">Yoga</div></div>
+        <div class="sched-class"><div class="sched-time">12:00</div><div class="sched-name">Funcional</div></div>
+        <div class="sched-class"><div class="sched-time">19:00</div><div class="sched-name">Spinning</div></div>
+        <div class="sched-class"><div class="sched-time">21:00</div><div class="sched-name">Pilates</div></div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-day-name">Miércoles</div>
+        <div class="sched-class"><div class="sched-time">07:00</div><div class="sched-name">CrossFit</div></div>
+        <div class="sched-class"><div class="sched-time">10:00</div><div class="sched-name">Boxeo</div></div>
+        <div class="sched-class"><div class="sched-time">18:30</div><div class="sched-name">Funcional</div></div>
+        <div class="sched-class"><div class="sched-time">20:30</div><div class="sched-name">Yoga</div></div>
+      </div>
+      <div class="sched-day">
+        <div class="sched-day-name">Jueves</div>
+        <div class="sched-class"><div class="sched-time">08:00</div><div class="sched-name">Spinning</div></div>
+        <div class="sched-class"><div class="sched-time">11:00</div><div class="sched-name">Pilates</div></div>
+        <div class="sched-class"><div class="sched-time">19:00</div><div class="sched-name">CrossFit</div></div>
+        <div class="sched-class"><div class="sched-time">21:00</div><div class="sched-name">Funcional</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section class="section" id="coaches" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-label">Equipo</div>
+    <h2>Nuestros coaches</h2>
+    <p class="section-sub">Profesionales certificados comprometidos con tus resultados.</p>
+    <div class="coaches">
+      <div class="coach">
+        <div class="coach-avatar" style="background:linear-gradient(135deg,#1c1e26,#13141a);">
+          <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="30" r="18" fill="#2a2d38"/><path d="M10 75 Q40 50 70 75" fill="#2a2d38"/></svg>
+        </div>
+        <div class="coach-body">
+          <div class="coach-name">Martín Torres</div>
+          <div class="coach-role">CrossFit &amp; Funcional</div>
+          <div class="coach-desc">Certificado CF-L2. 8 años de experiencia. Especialista en rendimiento deportivo y pérdida de peso.</div>
+        </div>
+      </div>
+      <div class="coach">
+        <div class="coach-avatar" style="background:linear-gradient(135deg,#191a22,#13141a);">
+          <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="30" r="18" fill="#2a2d38"/><path d="M10 75 Q40 50 70 75" fill="#2a2d38"/></svg>
+        </div>
+        <div class="coach-body">
+          <div class="coach-name">Laura Gómez</div>
+          <div class="coach-role">Spinning &amp; Cardio</div>
+          <div class="coach-desc">Instructora internacional. Especializada en HIIT y resistencia cardiovascular. Más de 5.000 clases dictadas.</div>
+        </div>
+      </div>
+      <div class="coach">
+        <div class="coach-avatar" style="background:linear-gradient(135deg,#1c1e26,#13141a);">
+          <svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="30" r="18" fill="#2a2d38"/><path d="M10 75 Q40 50 70 75" fill="#2a2d38"/></svg>
+        </div>
+        <div class="coach-body">
+          <div class="coach-name">Diego Salinas</div>
+          <div class="coach-role">Boxeo &amp; Defensa personal</div>
+          <div class="coach-desc">Ex campeón provincial. Coach federado. Sus clases combinan técnica, fuerza y mentalidad ganadora.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-label">Preguntas frecuentes</div>
+    <h2>FAQ</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Puedo cancelar mi membresía en cualquier momento? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Sí. Podés cancelar tu membresía con 5 días de anticipación antes del próximo período de cobro. Sin cargos adicionales ni preguntas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Los 7 días de prueba son realmente gratis? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Totalmente gratis. No te pedimos tarjeta de crédito por anticipado. Venís, probás y, si te convence, elegís tu plan.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Qué necesito traer el primer día? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Ropa cómoda, zapatillas deportivas, una toalla y buena actitud. Nosotros ponemos el resto.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">¿Tienen estacionamiento? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Sí, contamos con estacionamiento gratuito para socios en el predio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);">¿Esperás qué?<br>Empezá hoy.</h2>
+        <p>7 días gratis, sin tarjeta, sin compromisos.</p>
+      </div>
+      <div class="cta-band-btns">
+        <a href="#" class="btn btn-dark" onclick="openModal();return false;">Quiero mi semana gratis</a>
+        <a href="https://wa.me/5493624000000" target="_blank" class="btn btn-outline-dark">Escribinos por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap footer-inner">
+    <div class="brand" style="font-size:1.1rem;">FORCE<span>GYM</span></div>
+    <div class="footer-links">
+      <a href="#planes">Planes</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div>© 2026 ForceGym. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3>Empezá gratis</h3>
+    <p>Completá tus datos y un coach te contacta para coordinar tu primera visita.</p>
+    <div class="form-group"><label>Nombre completo</label><input type="text" placeholder="Ej: Juan García"></div>
+    <div class="form-group"><label>WhatsApp</label><input type="tel" placeholder="+54 9 ..."></div>
+    <div class="form-group"><label>Plan de interés</label>
+      <select>
+        <option>Semana gratis (sin compromiso)</option>
+        <option>Plan Básico – $8.500/mes</option>
+        <option>Plan Pro – $13.500/mes</option>
+        <option>Plan Elite – $21.000/mes</option>
+      </select>
+    </div>
+    <button class="modal-btn" onclick="submitForm()">Enviar consulta</button>
+  </div>
+</div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5493624000000" target="_blank" class="wa-float" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.845L.057 23.143a.5.5 0 0 0 .609.61l5.352-1.462A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.007-1.37l-.36-.214-3.724 1.016 1.035-3.624-.234-.373A9.818 9.818 0 1 1 12 21.818z"/></svg>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ ¡Consulta enviada! Te contactamos pronto.</div>
+
+<script>
+function openModal(){document.getElementById('overlay').classList.add('open');}
+function closeModal(e){if(!e||e.target===document.getElementById('overlay'))document.getElementById('overlay').classList.remove('open');}
+function toggleFaq(el){el.closest('.faq-item').classList.toggle('open');}
+function submitForm(){
+  closeModal();
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+</script>
+</body>
+</html>
